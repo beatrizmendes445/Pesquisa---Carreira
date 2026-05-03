@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Pesquisa — Carreira & Bem-estar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f5;
+    --accent: #c8622a;
+    --accent-light: #f0ddd1;
+    --muted: #6b6770;
+    --line: #e2ddd8;
+    --section-colors: #2d4a3e, #3a3060, #1a3a5c, #5c2d2d, #3d4a1a, #1a4a4a, #4a2d5c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, #c8622a22 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: #b0acb8;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--ink);
+    padding: 0 40px 24px;
+    sticky: top;
+  }
+  .progress-inner { max-width: 800px; margin: 0 auto; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: #888; margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 3px; background: #333;
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* ── LAYOUT ── */
+  .form-wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-top: 48px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px #00000009;
+    border: 1px solid var(--line);
+  }
+  .section-header {
+    padding: 22px 30px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #fff2;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #fff3;
+  }
+  .section-title-group { flex: 1; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .section-subtitle { font-size: 12px; color: #ffffff99; margin-top: 2px; }
+  .section-chevron {
+    color: #fff8;
+    font-size: 20px;
+    transition: transform 0.3s;
+  }
+  .section.open .section-chevron { transform: rotate(180deg); }
+
+  .section-body {
+    background: #fff;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s;
+  }
+  .section.open .section-body {
+    max-height: 3000px;
+    padding: 28px 30px 36px;
+  }
+
+  /* ── QUESTION ── */
+  .q-group { margin-bottom: 28px; }
+  .q-group:last-child { margin-bottom: 0; }
+  .q-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .q-hint { font-size: 12px; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; }
+
+  /* ── INPUTS ── */
+  input[type="text"], input[type="number"], input[type="email"],
+  select, textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #c8622a18;
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6770' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  /* ── RADIO / CHECK GRID ── */
+  .radio-grid, .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .radio-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .radio-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .radio-opt, .check-opt {
+    position: relative;
+  }
+  .radio-opt input, .check-opt input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .radio-opt label, .check-opt label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink);
+    transition: all 0.18s;
+    line-height: 1.35;
+    background: var(--paper);
+  }
+  .radio-opt label::before, .check-opt label::before {
+    content: '';
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+    border: 2px solid var(--line);
+    transition: all 0.18s;
+  }
+  .radio-opt label::before { border-radius: 50%; }
+  .check-opt label::before { border-radius: 4px; }
+
+  .radio-opt input:checked + label,
+  .check-opt input:checked + label {
+    border-color: var(--accent);
+    background: #fff6f2;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .radio-opt input:checked + label::before {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .check-opt input:checked + label::before {
+    border-color: var(--accent);
+    background: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* ── SCALE ── */
+  .scale-wrap { display: flex; align-items: center; gap: 12px; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    flex: 1; height: 4px;
+    background: var(--line); border-radius: 99px;
+    outline: none; border: none; padding: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  .scale-val {
+    min-width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── TAGS INPUT ── */
+  .tags-wrap {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    min-height: 48px;
+    cursor: text;
+  }
+  .tags-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #c8622a18; }
+  .tag-chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--accent); color: #fff;
+    font-size: 12px; padding: 4px 10px;
+    border-radius: 99px; font-weight: 500;
+  }
+  .tag-chip button {
+    background: none; border: none; color: #fff; cursor: pointer;
+    padding: 0; line-height: 1; font-size: 14px;
+  }
+  .tag-input {
+    border: none !important; background: transparent !important;
+    flex: 1; min-width: 100px; padding: 2px 4px !important;
+    box-shadow: none !important;
+    font-size: 13.5px;
+  }
+
+  /* ── ROW ── */
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row-2, .row-3 { grid-template-columns: 1fr; } .radio-grid.cols-3 { grid-template-columns: 1fr 1fr; } }
+
+  /* ── DIVIDER ── */
+  .q-divider { height: 1px; background: var(--line); margin: 28px 0; }
+
+  /* ── SUBMIT ── */
+  .submit-wrap { max-width: 800px; margin: 40px auto 0; padding: 0 20px; }
+  .btn-submit {
+    width: 100%; padding: 18px;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 500;
+    border: none; border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .btn-submit:hover { background: #2d2d4e; }
+  .btn-submit:active { transform: scale(0.99); }
+
+  .export-wrap { max-width: 800px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 10px; }
+  .btn-export {
+    flex: 1; padding: 13px;
+    border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    border-radius: 10px; cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-export:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #1a1a2e; color: #fff;
+    padding: 14px 28px; border-radius: 99px;
+    font-size: 14px; font-weight: 500;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999; white-space: nowrap;
+    box-shadow: 0 8px 30px #0003;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SECTION COLORS ── */
+  .s1 .section-header { background: #2d4a3e; }
+  .s2 .section-header { background: #3a3060; }
+  .s3 .section-header { background: #1a3a5c; }
+  .s4 .section-header { background: #5c3020; }
+  .s5 .section-header { background: #3d4a1a; }
+  .s6 .section-header { background: #1a4a4a; }
+  .s7 .section-header { background: #4a2d5c; }
+  .s8 .section-header { background: #3a3a1a; }
+
+  .completed-badge {
+    font-size: 11px; background: #ffffff22; color: #fff;
+    padding: 3px 10px; border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Pesquisa · Carreira & Bem-estar</div>
+    <h1>Conte-nos sobre<br>sua trajetória profissional</h1>
+    <p>Suas respostas são confidenciais e nos ajudam a compreender melhor as experiências e expectativas no mundo do trabalho.</p>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-label">
+      <span id="progressText">0 de 8 seções respondidas</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<div class="form-wrap">
+<form id="mainForm" novalidate>
+
+<!-- ══════════════════════════════════ S1 ══ -->
+<div class="section s1" id="sec1">
+  <div class="section-header" onclick="toggleSection('sec1')">
+    <div class="section-num">1</div>
+    <div class="section-title-group">
+      <div class="section-title">Dados Pessoais</div>
+      <div class="section-subtitle">Perfil e cotidiano</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="row-3">
+      <div class="q-group">
+        <label class="q-label">Idade</label>
+        <input type="number" name="idade" min="16" max="80" placeholder="Ex: 32">
+      </div>
+      <div class="q-group">
+        <label class="q-label">Gênero</label>
+        <select name="genero">
+          <option value="">Selecione</option>
+          <option>Feminino</option>
+          <option>Masculino</option>
+          <option>Não-binário</option>
+          <option>Prefiro não informar</option>
+        </select>
+      </div>
+      <div class="q-group">
+        <label class="q-label">Escolaridade</label>
+        <select name="escolaridade">
+          <option value="">Selecione</option>
+          <option>Ensino Médio</option>
+          <option>Técnico</option>
+          <option>Superior incompleto</option>
+          <option>Superior completo</option>
+          <option>Pós-graduação</option>
+          <option>Mestrado</option>
+          <option>Doutorado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="q-divider"></div>
+
+    <div class="q-group">
+      <label class="q-label">Quais atividades fazem parte da sua rotina?
+        <span class="q-hint">Selecione todas que se aplicam</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="rotina" value="esporte" id="r1"><label for="r1">Esportes / Academia</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="leitura" id="r2"><label for="r2">Leitura</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="musica" id="r3"><label for="r3">Música</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="culinaria" id="r4"><label for="r4">Culinária</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="viagens" id="r5"><label for="r5">Viagens</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="voluntariado" id="r6"><label for="r6">Voluntariado</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="arte" id="r7"><label for="r7">Arte / Criatividade</label></div>
+        <div class="check-opt"><input type="checkbox" name="rotina" value="familia" id="r8"><label for="r8">Tempo com família</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">O que é mais importante para você na vida?
+        <span class="q-hint">Descreva livremente</span>
+      </label>
+      <textarea name="importante_vida" placeholder="Ex: Ter saúde, passar tempo com quem amo, crescer profissionalmente..."></textarea>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Como você descreveria seus relacionamentos sociais?</label>
+      <div class="radio-grid cols-2">
+        <div class="radio-opt"><input type="radio" name="social" value="muito_ativo" id="s1a"><label for="s1a">Muito ativo — muitos amigos e eventos</label></div>
+        <div class="radio-opt"><input type="radio" name="social" value="seleto" id="s1b"><label for="s1b">Seleto — poucos mas próximos</label></div>
+        <div class="radio-opt"><input type="radio" name="social" value="familia" id="s1c"><label for="s1c">Focado na família</label></div>
+        <div class="radio-opt"><input type="radio" name="social" value="introvertido" id="s1d"><label for="s1d">Mais reservado / introvertido</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Qual é o seu maior sonho de vida?</label>
+      <textarea name="maior_sonho" placeholder="Compartilhe o que sonha alcançar..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S2 ══ -->
+<div class="section s2" id="sec2">
+  <div class="section-header" onclick="toggleSection('sec2')">
+    <div class="section-num">2</div>
+    <div class="section-title-group">
+      <div class="section-title">Dados Educacionais</div>
+      <div class="section-subtitle">Formação e escolhas acadêmicas</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">Possui cursos de extensão ou profissionalizantes?</label>
+      <div class="radio-grid cols-3">
+        <div class="radio-opt"><input type="radio" name="extensao" value="sim" id="ex1"><label for="ex1">Sim</label></div>
+        <div class="radio-opt"><input type="radio" name="extensao" value="nao" id="ex2"><label for="ex2">Não</label></div>
+        <div class="radio-opt"><input type="radio" name="extensao" value="em_andamento" id="ex3"><label for="ex3">Em andamento</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Quais cursos de graduação ou pós-graduação realizou?
+        <span class="q-hint">Escreva e pressione Enter para adicionar</span>
+      </label>
+      <div class="tags-wrap" id="tagsGrad" onclick="document.getElementById('tagInputGrad').focus()">
+        <input class="tag-input" id="tagInputGrad" placeholder="Ex: Psicologia — PUC-SP" onkeydown="addTag(event,'tagsGrad','tagsGradData')">
+      </div>
+      <input type="hidden" name="graduacoes" id="tagsGradData">
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Pretende fazer outros cursos?</label>
+      <div class="radio-grid cols-3">
+        <div class="radio-opt"><input type="radio" name="pretende_curso" value="sim" id="pc1"><label for="pc1">Sim</label></div>
+        <div class="radio-opt"><input type="radio" name="pretende_curso" value="talvez" id="pc2"><label for="pc2">Talvez</label></div>
+        <div class="radio-opt"><input type="radio" name="pretende_curso" value="nao" id="pc3"><label for="pc3">Não</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Como foram feitas suas escolhas educacionais?
+        <span class="q-hint">O que mais influenciou suas decisões?</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="vocacao" id="ie1"><label for="ie1">Vocação / paixão pela área</label></div>
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="mercado" id="ie2"><label for="ie2">Demanda do mercado</label></div>
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="familia" id="ie3"><label for="ie3">Influência familiar</label></div>
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="salario" id="ie4"><label for="ie4">Potencial salarial</label></div>
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="oportunidade" id="ie5"><label for="ie5">Oportunidade surgiu</label></div>
+        <div class="check-opt"><input type="checkbox" name="influencia_edu" value="acesso" id="ie6"><label for="ie6">Acesso / disponibilidade</label></div>
+      </div>
+      <textarea name="escolhas_edu_obs" placeholder="Quer detalhar? Escreva aqui..." style="margin-top:10px"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S3 ══ -->
+<div class="section s3" id="sec3">
+  <div class="section-header" onclick="toggleSection('sec3')">
+    <div class="section-num">3</div>
+    <div class="section-title-group">
+      <div class="section-title">Vida Profissional</div>
+      <div class="section-subtitle">Trajetória e mudanças de carreira</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="row-2">
+      <div class="q-group">
+        <label class="q-label">Área de atuação atual</label>
+        <input type="text" name="area_atual" placeholder="Ex: Recursos Humanos">
+      </div>
+      <div class="q-group">
+        <label class="q-label">Tempo de experiência profissional</label>
+        <select name="tempo_experiencia">
+          <option value="">Selecione</option>
+          <option>Menos de 1 ano</option>
+          <option>1 a 3 anos</option>
+          <option>4 a 7 anos</option>
+          <option>8 a 15 anos</option>
+          <option>Mais de 15 anos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Como tem sido sua trajetória profissional?</label>
+      <textarea name="trajetoria" placeholder="Descreva as principais fases da sua carreira..."></textarea>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Já passou por mudanças de área ou carreira?</label>
+      <div class="radio-grid cols-3">
+        <div class="radio-opt"><input type="radio" name="mudanca_carreira" value="sim_planejada" id="mc1"><label for="mc1">Sim, planejada</label></div>
+        <div class="radio-opt"><input type="radio" name="mudanca_carreira" value="sim_necessidade" id="mc2"><label for="mc2">Sim, por necessidade</label></div>
+        <div class="radio-opt"><input type="radio" name="mudanca_carreira" value="nao" id="mc3"><label for="mc3">Não</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Como foram feitas as escolhas profissionais ao longo do tempo?
+        <span class="q-hint">Selecione os principais fatores</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="oportunidade" id="cp1"><label for="cp1">Oportunidade que surgiu</label></div>
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="planejamento" id="cp2"><label for="cp2">Planejamento estratégico</label></div>
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="necessidade" id="cp3"><label for="cp3">Necessidade financeira</label></div>
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="proposito" id="cp4"><label for="cp4">Busca por propósito</label></div>
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="rede" id="cp5"><label for="cp5">Rede de contatos</label></div>
+        <div class="check-opt"><input type="checkbox" name="escolhas_prof" value="acaso" id="cp6"><label for="cp6">Acaso / coincidência</label></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S4 ══ -->
+<div class="section s4" id="sec4">
+  <div class="section-header" onclick="toggleSection('sec4')">
+    <div class="section-num">4</div>
+    <div class="section-title-group">
+      <div class="section-title">Bem-estar no Trabalho</div>
+      <div class="section-subtitle">Satisfação, emoções e frustrações</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">Quais situações de trabalho lhe trouxeram bem-estar?
+        <span class="q-hint">Selecione as que se aplicam</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="reconhecimento" id="be1"><label for="be1">Reconhecimento</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="autonomia" id="be2"><label for="be2">Autonomia</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="equipe" id="be3"><label for="be3">Boa equipe</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="resultado" id="be4"><label for="be4">Atingir resultados</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="aprendizado" id="be5"><label for="be5">Aprendizado</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="impacto" id="be6"><label for="be6">Impacto positivo</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="flex" id="be7"><label for="be7">Flexibilidade</label></div>
+        <div class="check-opt"><input type="checkbox" name="bem_estar" value="lider" id="be8"><label for="be8">Bom líder</label></div>
+      </div>
+      <textarea name="bem_estar_detalhe" placeholder="Descreva um momento marcante de bem-estar no trabalho..." style="margin-top:10px"></textarea>
+    </div>
+
+    <div class="q-divider"></div>
+
+    <div class="q-group">
+      <label class="q-label">Quais frustrações já vivenciou no trabalho?
+        <span class="q-hint">Selecione as que se aplicam</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="falta_reconhecimento" id="fr1"><label for="fr1">Falta de reconhecimento</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="mal_lider" id="fr2"><label for="fr2">Liderança ruim</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="salario" id="fr3"><label for="fr3">Remuneração inadequada</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="sem_crescimento" id="fr4"><label for="fr4">Sem oportunidade de crescimento</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="clima" id="fr5"><label for="fr5">Clima organizacional ruim</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="sobrecarga" id="fr6"><label for="fr6">Sobrecarga de trabalho</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="etica" id="fr7"><label for="fr7">Questões éticas</label></div>
+        <div class="check-opt"><input type="checkbox" name="frustracao" value="instabilidade" id="fr8"><label for="fr8">Instabilidade / demissão</label></div>
+      </div>
+      <textarea name="frustracao_detalhe" placeholder="Descreva uma situação de frustração marcante..." style="margin-top:10px"></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S5 ══ -->
+<div class="section s5" id="sec5">
+  <div class="section-header" onclick="toggleSection('sec5')">
+    <div class="section-num">5</div>
+    <div class="section-title-group">
+      <div class="section-title">Percepção de Empresas</div>
+      <div class="section-subtitle">O que faz uma empresa ideal para você</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">O que uma empresa precisa ter para lhe trazer felicidade no trabalho?
+        <span class="q-hint">Ordene por importância — os mais importantes primeiro</span>
+      </label>
+      <div id="sortable-list" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+        <div class="sort-item" draggable="true" data-val="cultura"><span>☰</span> Cultura e valores alinhados</div>
+        <div class="sort-item" draggable="true" data-val="salario_beneficios"><span>☰</span> Salário e benefícios competitivos</div>
+        <div class="sort-item" draggable="true" data-val="crescimento"><span>☰</span> Oportunidades de crescimento</div>
+        <div class="sort-item" draggable="true" data-val="lideranca"><span>☰</span> Boa liderança</div>
+        <div class="sort-item" draggable="true" data-val="flex_autonomia"><span>☰</span> Flexibilidade e autonomia</div>
+        <div class="sort-item" draggable="true" data-val="ambiente"><span>☰</span> Ambiente colaborativo</div>
+        <div class="sort-item" draggable="true" data-val="proposito"><span>☰</span> Propósito e impacto social</div>
+        <div class="sort-item" draggable="true" data-val="estabilidade"><span>☰</span> Estabilidade e segurança</div>
+      </div>
+      <input type="hidden" name="prioridades_empresa" id="prioridadesData">
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">O que mais o incomoda em uma empresa ou empregador?</label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="micro" id="in1"><label for="in1">Microgerenciamento</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="falta_etica" id="in2"><label for="in2">Falta de ética</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="desorganizacao" id="in3"><label for="in3">Desorganização</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="falta_feedback" id="in4"><label for="in4">Falta de feedback</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="descaso_pessoas" id="in5"><label for="in5">Descaso com as pessoas</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="falta_trans" id="in6"><label for="in6">Falta de transparência</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="politicagem" id="in7"><label for="in7">Politicagem interna</label></div>
+        <div class="check-opt"><input type="checkbox" name="incomoda" value="excesso_burocracia" id="in8"><label for="in8">Excesso de burocracia</label></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S6 ══ -->
+<div class="section s6" id="sec6">
+  <div class="section-header" onclick="toggleSection('sec6')">
+    <div class="section-num">6</div>
+    <div class="section-title-group">
+      <div class="section-title">Expectativas de Carreira</div>
+      <div class="section-subtitle">Passado, presente e futuro profissional</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">Como você avalia sua trajetória profissional até aqui?</label>
+      <div class="radio-grid cols-2">
+        <div class="radio-opt"><input type="radio" name="avalia_passado" value="muito_satisfeito" id="ap1"><label for="ap1">Muito satisfeito — chegou onde queria</label></div>
+        <div class="radio-opt"><input type="radio" name="avalia_passado" value="satisfeito" id="ap2"><label for="ap2">Satisfeito — com espaço para melhorar</label></div>
+        <div class="radio-opt"><input type="radio" name="avalia_passado" value="neutro" id="ap3"><label for="ap3">Neutro — podia ter sido diferente</label></div>
+        <div class="radio-opt"><input type="radio" name="avalia_passado" value="insatisfeito" id="ap4"><label for="ap4">Insatisfeito — precisa mudar</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Como você quer ser / fazer daqui para frente?</label>
+      <textarea name="projeto_futuro" placeholder="Descreva seu projeto de vida profissional para os próximos anos..."></textarea>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">O que você sente ser essencial a partir de agora?
+        <span class="q-hint">Selecione até 3</span>
+      </label>
+      <div class="check-grid">
+        <div class="check-opt"><input type="checkbox" name="essencial" value="equilibrio" id="es1"><label for="es1">Equilíbrio vida-trabalho</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="proposito" id="es2"><label for="es2">Trabalho com propósito</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="remuneracao" id="es3"><label for="es3">Remuneração justa</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="autonomia" id="es4"><label for="es4">Autonomia e liberdade</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="reconhecimento" id="es5"><label for="es5">Reconhecimento</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="impacto" id="es6"><label for="es6">Impacto na sociedade</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="aprendizado" id="es7"><label for="es7">Aprendizado contínuo</label></div>
+        <div class="check-opt"><input type="checkbox" name="essencial" value="estabilidade" id="es8"><label for="es8">Estabilidade financeira</label></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S7 ══ -->
+<div class="section s7" id="sec7">
+  <div class="section-header" onclick="toggleSection('sec7')">
+    <div class="section-num">7</div>
+    <div class="section-title-group">
+      <div class="section-title">Avaliação do Trabalho</div>
+      <div class="section-subtitle">Desempenho, sentido e ética</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">Qual o seu grau de satisfação com seu próprio desempenho?</label>
+      <div class="scale-wrap">
+        <span style="font-size:13px;color:var(--muted);min-width:80px">Insatisfeito</span>
+        <input type="range" name="satisfacao_desempenho" min="1" max="10" value="7" oninput="updateScale(this,'scaleDesempenho')">
+        <div class="scale-val" id="scaleDesempenho">7</div>
+      </div>
+      <div class="scale-labels" style="padding:0 80px 0 80px"><span>1</span><span>5</span><span>10</span></div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Qual é o sentido / significado que o seu trabalho tem para você?</label>
+      <div class="radio-grid cols-2">
+        <div class="radio-opt"><input type="radio" name="sentido_trabalho" value="vocacao" id="st1"><label for="st1">É minha vocação — me realizo nele</label></div>
+        <div class="radio-opt"><input type="radio" name="sentido_trabalho" value="sustento" id="st2"><label for="st2">É meio de sustento principalmente</label></div>
+        <div class="radio-opt"><input type="radio" name="sentido_trabalho" value="contribuicao" id="st3"><label for="st3">Forma de contribuir com a sociedade</label></div>
+        <div class="radio-opt"><input type="radio" name="sentido_trabalho" value="crescimento" id="st4"><label for="st4">Espaço de crescimento pessoal</label></div>
+      </div>
+      <textarea name="sentido_detalhe" placeholder="Quer explicar melhor? (opcional)" style="margin-top:10px"></textarea>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Qual o impacto do trabalho na sua vida pessoal?</label>
+      <div class="radio-grid cols-2">
+        <div class="radio-opt"><input type="radio" name="impacto_pessoal" value="muito_positivo" id="ip1"><label for="ip1">Muito positivo — enriquece minha vida</label></div>
+        <div class="radio-opt"><input type="radio" name="impacto_pessoal" value="positivo" id="ip2"><label for="ip2">Positivo no geral</label></div>
+        <div class="radio-opt"><input type="radio" name="impacto_pessoal" value="neutro" id="ip3"><label for="ip3">Neutro — separo bem os dois</label></div>
+        <div class="radio-opt"><input type="radio" name="impacto_pessoal" value="negativo" id="ip4"><label for="ip4">Negativo — afeta meu bem-estar</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Qual é a relação entre ética e trabalho para você?</label>
+      <textarea name="etica_trabalho" placeholder="Ex: Para mim, ética é inegociável. Já recusei propostas por conta disso..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ S8 ══ -->
+<div class="section s8" id="sec8">
+  <div class="section-header" onclick="toggleSection('sec8')">
+    <div class="section-num">8</div>
+    <div class="section-title-group">
+      <div class="section-title">Temas de Interesse</div>
+      <div class="section-subtitle">O que você quer conhecer melhor</div>
+    </div>
+    <span class="section-chevron">⌄</span>
+  </div>
+  <div class="section-body">
+
+    <div class="q-group">
+      <label class="q-label">Quais temas você tem interesse em aprofundar?
+        <span class="q-hint">Selecione todos que desejar</span>
+      </label>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="check-opt"><input type="checkbox" name="temas" value="transf_trabalho" id="t1"><label for="t1" style="align-items:flex-start">Transformações no mundo do trabalho (emprego, educação, saúde, família)</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="comp_talentos" id="t2"><label for="t2" style="align-items:flex-start">Gestão por competências e desenvolvimento de talentos</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="lideranca_motiv" id="t3"><label for="t3" style="align-items:flex-start">Motivação, liderança e comunicação no contexto de trabalho</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="saude_mental" id="t4"><label for="t4" style="align-items:flex-start">Saúde mental e doenças ocupacionais</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="estresse_qvt" id="t5"><label for="t5" style="align-items:flex-start">Gerenciamento de estresse e qualidade de vida do trabalhador</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="emprego_mercado" id="t6"><label for="t6" style="align-items:flex-start">Emprego, trabalho e profissão (mercado, carreiras de interesse)</label></div>
+        <div class="check-opt"><input type="checkbox" name="temas" value="capac_desenv" id="t7"><label for="t7" style="align-items:flex-start">Capacitação e desenvolvimento pessoal (potencial, desempenho, valores, ética)</label></div>
+      </div>
+    </div>
+
+    <div class="q-group">
+      <label class="q-label">Quer adicionar algum comentário final ou tema de interesse não listado?</label>
+      <textarea name="comentario_final" placeholder="Espaço livre para suas observações..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+</form>
+</div>
+
+<!-- ACTIONS -->
+<div class="submit-wrap">
+  <button type="button" class="btn-submit" onclick="submitForm()">
+    ✓ Enviar Formulário
+  </button>
+</div>
+<div class="export-wrap">
+  <button type="button" class="btn-export" onclick="exportJSON()">⬇ Exportar JSON</button>
+  <button type="button" class="btn-export" onclick="exportCSV()">⬇ Exportar CSV</button>
+  <button type="button" class="btn-export" onclick="printForm()">🖨 Imprimir / PDF</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── SORTABLE STYLES ── -->
+<style>
+.sort-item {
+  padding: 11px 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  cursor: grab;
+  font-size: 13.5px;
+  display: flex; align-items: center; gap: 10px;
+  transition: box-shadow 0.15s;
+  user-select: none;
+}
+.sort-item span { color: var(--muted); font-size: 16px; }
+.sort-item.dragging { opacity: 0.4; }
+.sort-item.drag-over { border-color: var(--accent); background: #fff6f2; }
+</style>
+
+<script>
+// ── SECTION TOGGLE ──
+function toggleSection(id) {
+  const sec = document.getElementById(id);
+  sec.classList.toggle('open');
+  updateProgress();
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const sections = document.querySelectorAll('.section');
+  let done = 0;
+  sections.forEach(s => {
+    const inputs = s.querySelectorAll('input:not([type=hidden]), textarea, select');
+    let filled = false;
+    inputs.forEach(i => {
+      if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) filled = true; }
+      else if (i.value.trim()) filled = true;
+    });
+    if (filled) done++;
+  });
+  const pct = Math.round((done / sections.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' de ' + sections.length + ' seções respondidas';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('change', updateProgress);
+  el.addEventListener('input', updateProgress);
+  // Remove erro ao interagir com o campo
+  el.addEventListener('input', () => limparErro(el));
+  el.addEventListener('change', () => limparErro(el));
+});
+
+function limparErro(el) {
+  const group = el.closest('.q-group');
+  if (!group) return;
+  group.classList.remove('campo-erro');
+  const msg = group.querySelector('.erro-msg');
+  if (msg) msg.remove();
+  const label = group.querySelector('.q-label');
+  if (label) label.style.color = '';
+}
+
+// ── SCALE ──
+function updateScale(input, targetId) {
+  document.getElementById(targetId).textContent = input.value;
+}
+
+// ── TAGS ──
+const tagStores = {};
+function addTag(e, wrapId, hiddenId) {
+  if (e.key !== 'Enter' && e.key !== ',') return;
+  e.preventDefault();
+  const input = document.getElementById('tagInput' + wrapId.replace('tags',''));
+  const val = input.value.trim();
+  if (!val) return;
+  if (!tagStores[hiddenId]) tagStores[hiddenId] = [];
+  tagStores[hiddenId].push(val);
+  renderTags(wrapId, hiddenId);
+  input.value = '';
+}
+function renderTags(wrapId, hiddenId) {
+  const wrap = document.getElementById(wrapId);
+  const inputEl = wrap.querySelector('.tag-input');
+  wrap.querySelectorAll('.tag-chip').forEach(c => c.remove());
+  (tagStores[hiddenId] || []).forEach((tag, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'tag-chip';
+    chip.innerHTML = tag + '<button onclick="removeTag(\'' + hiddenId + '\',' + i + ',\'' + wrapId + '\')">×</button>';
+    wrap.insertBefore(chip, inputEl);
+  });
+  document.getElementById(hiddenId).value = JSON.stringify(tagStores[hiddenId] || []);
+  updateProgress();
+}
+function removeTag(hiddenId, idx, wrapId) {
+  tagStores[hiddenId].splice(idx, 1);
+  renderTags(wrapId, hiddenId);
+}
+
+// ── DRAG SORT ──
+let dragSrc = null;
+document.querySelectorAll('.sort-item').forEach(item => {
+  item.addEventListener('dragstart', function() { dragSrc = this; this.classList.add('dragging'); });
+  item.addEventListener('dragend', function() { this.classList.remove('dragging'); savePriorities(); });
+  item.addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('drag-over'); });
+  item.addEventListener('dragleave', function() { this.classList.remove('drag-over'); });
+  item.addEventListener('drop', function(e) {
+    e.preventDefault(); this.classList.remove('drag-over');
+    if (dragSrc !== this) {
+      const list = this.parentNode;
+      const items = [...list.children];
+      const srcIdx = items.indexOf(dragSrc);
+      const tgtIdx = items.indexOf(this);
+      if (srcIdx < tgtIdx) list.insertBefore(dragSrc, this.nextSibling);
+      else list.insertBefore(dragSrc, this);
+    }
+    savePriorities();
+  });
+});
+function savePriorities() {
+  const order = [...document.querySelectorAll('.sort-item')].map(i => i.dataset.val);
+  document.getElementById('prioridadesData').value = JSON.stringify(order);
+}
+savePriorities();
+
+// ── COLLECT DATA ──
+function collectData() {
+  const form = document.getElementById('mainForm');
+  const data = {};
+  const fd = new FormData(form);
+  
+  // singles
+  fd.forEach((v, k) => {
+    if (k === 'rotina' || k === 'influencia_edu' || k === 'escolhas_prof' ||
+        k === 'bem_estar' || k === 'frustracao' || k === 'incomoda' ||
+        k === 'essencial' || k === 'temas') {
+      if (!data[k]) data[k] = [];
+      data[k].push(v);
+    } else {
+      data[k] = v;
+    }
+  });
+
+  // JSON fields
+  ['graduacoes','prioridades_empresa'].forEach(k => {
+    try { data[k] = JSON.parse(data[k] || '[]'); } catch(e) { data[k] = []; }
+  });
+
+  data._timestamp = new Date().toISOString();
+  return data;
+}
+
+// ── VALIDAÇÃO COMPLETA ──
+const CAMPOS_OBRIGATORIOS = [
+  { k: 'idade',               label: 'Idade',                                   tipo: 'text',   sec: 'sec1' },
+  { k: 'genero',              label: 'Gênero',                                  tipo: 'select', sec: 'sec1' },
+  { k: 'escolaridade',        label: 'Escolaridade',                            tipo: 'select', sec: 'sec1' },
+  { k: 'rotina',              label: 'Atividades da rotina',                    tipo: 'check',  sec: 'sec1' },
+  { k: 'importante_vida',     label: 'O que é importante na vida',              tipo: 'text',   sec: 'sec1' },
+  { k: 'social',              label: 'Relacionamento social',                   tipo: 'radio',  sec: 'sec1' },
+  { k: 'maior_sonho',         label: 'Maior sonho',                             tipo: 'text',   sec: 'sec1' },
+  { k: 'extensao',            label: 'Cursos de extensão',                      tipo: 'radio',  sec: 'sec2' },
+  { k: 'graduacoes',          label: 'Graduações realizadas',                   tipo: 'tags',   sec: 'sec2' },
+  { k: 'pretende_curso',      label: 'Pretende fazer outros cursos',            tipo: 'radio',  sec: 'sec2' },
+  { k: 'influencia_edu',      label: 'Influências na escolha educacional',      tipo: 'check',  sec: 'sec2' },
+  { k: 'escolhas_edu_obs',    label: 'Observações sobre escolhas educacionais', tipo: 'text',   sec: 'sec2' },
+  { k: 'area_atual',          label: 'Área de atuação atual',                   tipo: 'text',   sec: 'sec3' },
+  { k: 'tempo_experiencia',   label: 'Tempo de experiência',                    tipo: 'select', sec: 'sec3' },
+  { k: 'trajetoria',          label: 'Trajetória profissional',                 tipo: 'text',   sec: 'sec3' },
+  { k: 'mudanca_carreira',    label: 'Mudança de carreira',                     tipo: 'radio',  sec: 'sec3' },
+  { k: 'escolhas_prof',       label: 'Fatores de escolha profissional',         tipo: 'check',  sec: 'sec3' },
+  { k: 'bem_estar',           label: 'Situações de bem-estar',                  tipo: 'check',  sec: 'sec4' },
+  { k: 'bem_estar_detalhe',   label: 'Detalhe do bem-estar',                    tipo: 'text',   sec: 'sec4' },
+  { k: 'frustracao',          label: 'Frustrações no trabalho',                 tipo: 'check',  sec: 'sec4' },
+  { k: 'frustracao_detalhe',  label: 'Detalhe das frustrações',                 tipo: 'text',   sec: 'sec4' },
+  { k: 'incomoda',            label: 'O que incomoda na empresa',               tipo: 'check',  sec: 'sec5' },
+  { k: 'avalia_passado',      label: 'Avaliação da trajetória passada',         tipo: 'radio',  sec: 'sec6' },
+  { k: 'projeto_futuro',      label: 'Projeto de vida futuro',                  tipo: 'text',   sec: 'sec6' },
+  { k: 'essencial',           label: 'O que é essencial agora',                 tipo: 'check',  sec: 'sec6' },
+  { k: 'satisfacao_desempenho', label: 'Satisfação com desempenho',             tipo: 'text',   sec: 'sec7' },
+  { k: 'sentido_trabalho',    label: 'Sentido do trabalho',                     tipo: 'radio',  sec: 'sec7' },
+  { k: 'impacto_pessoal',     label: 'Impacto do trabalho na vida pessoal',     tipo: 'radio',  sec: 'sec7' },
+  { k: 'etica_trabalho',      label: 'Relação ética e trabalho',                tipo: 'text',   sec: 'sec7' },
+  { k: 'temas',               label: 'Temas de interesse',                      tipo: 'check',  sec: 'sec8' },
+];
+
+function validarFormulario(data) {
+  document.querySelectorAll('.campo-erro').forEach(el => el.classList.remove('campo-erro'));
+  document.querySelectorAll('.erro-msg').forEach(el => el.remove());
+
+  const erros = [];
+  CAMPOS_OBRIGATORIOS.forEach(campo => {
+    const val = data[campo.k];
+    let vazio = false;
+    if (campo.tipo === 'check' || campo.tipo === 'tags') {
+      vazio = !val || (Array.isArray(val) && val.length === 0);
+    } else {
+      vazio = !val || String(val).trim() === '';
+    }
+    if (vazio) { erros.push(campo); marcarErro(campo); }
+  });
+  return erros;
+}
+
+function marcarErro(campo) {
+  const sec = document.getElementById(campo.sec);
+  if (!sec.classList.contains('open')) sec.classList.add('open');
+  const el = document.querySelector('[name="' + campo.k + '"]');
+  if (!el) return;
+  const group = el.closest('.q-group');
+  if (!group) return;
+  group.classList.add('campo-erro');
+  if (!group.querySelector('.erro-msg')) {
+    const msg = document.createElement('div');
+    msg.className = 'erro-msg';
+    msg.textContent = '⚠ "' + campo.label + '" é obrigatório';
+    group.appendChild(msg);
+  }
+}
+
+// ── SUBMIT ──
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYfaaL2S5pSiwWGM39-23TO1xuugol_YFm70_7mKew2AW0Hh9mzUsRcPWcxAt4s7Nz3Q/exec';
+
+async function submitForm() {
+  const btn = document.querySelector('.btn-submit');
+  const data = collectData();
+
+  // Validação completa
+  const erros = validarFormulario(data);
+  if (erros.length > 0) {
+    const primeiroErro = document.querySelector('.campo-erro');
+    if (primeiroErro) primeiroErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('⚠ ' + erros.length + ' campo' + (erros.length > 1 ? 's' : '') + ' obrigatório' + (erros.length > 1 ? 's' : '') + ' não preenchido' + (erros.length > 1 ? 's' : ''));
+    return;
+  }
+
+  // Estado de carregamento
+  btn.disabled = true;
+  btn.innerHTML = '<span style="animation:spin 1s linear infinite;display:inline-block">⟳</span> Enviando...';
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors', // necessário para Apps Script
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    // no-cors não retorna resposta legível, mas se chegou aqui foi enviado
+    btn.innerHTML = '✓ Enviado com sucesso!';
+    btn.style.background = '#2d4a3e';
+    showToast('✓ Respostas registradas na planilha!');
+
+    // Confete visual
+    celebrar();
+
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = '✓ Enviar Formulário';
+    showToast('❌ Erro ao enviar. Verifique a URL do script.');
+    console.error(err);
+  }
+}
+
+function celebrar() {
+  const colors = ['#c8622a','#2d4a3e','#3a3060','#faf8f5','#f0ddd1'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;width:8px;height:8px;border-radius:2px;
+      background:${colors[i%colors.length]};
+      left:${Math.random()*100}vw;top:-10px;z-index:9999;
+      animation:fall ${1.5+Math.random()*2}s ease-in forwards;
+      transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// Animações
+const styleEl = document.createElement('style');
+styleEl.textContent = `
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fall {
+    to { top: 110vh; transform: rotate(720deg); opacity: 0; }
+  }
+`;
+document.head.appendChild(styleEl);
+
+// ── EXPORT JSON ──
+function exportJSON() {
+  const data = collectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pesquisa_carreira_' + Date.now() + '.json';
+  a.click();
+  showToast('JSON exportado!');
+}
+
+// ── EXPORT CSV ──
+function exportCSV() {
+  const data = collectData();
+  const rows = [['Campo', 'Resposta']];
+  Object.entries(data).forEach(([k, v]) => {
+    rows.push([k, Array.isArray(v) ? v.join(' | ') : v]);
+  });
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pesquisa_carreira_' + Date.now() + '.csv';
+  a.click();
+  showToast('CSV exportado!');
+}
+
+// ── PRINT ──
+function printForm() { window.print(); }
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// open first section by default
+document.getElementById('sec1').classList.add('open');
+updateProgress();
+</script>
+
+<style>
+/* ── CAMPOS OBRIGATÓRIOS ── */
+.campo-erro input[type="text"],
+.campo-erro input[type="number"],
+.campo-erro select,
+.campo-erro textarea {
+  border-color: #c0392b !important;
+  box-shadow: 0 0 0 3px #c0392b18 !important;
+}
+.campo-erro .tags-wrap { border-color: #c0392b !important; box-shadow: 0 0 0 3px #c0392b18 !important; }
+.campo-erro .radio-opt label, .campo-erro .check-opt label { border-color: #c0392b55; }
+.campo-erro .q-label { color: #c0392b; }
+.erro-msg { margin-top: 8px; font-size: 12px; color: #c0392b; font-weight: 500; }
+
+@media print {
+  .progress-bar-wrap, .submit-wrap, .export-wrap, .section-chevron { display: none !important; }
+  .section { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+  .section-body { max-height: none !important; padding: 20px 24px 24px !important; }
+  .hero { background: #1a1a2e !important; -webkit-print-color-adjust: exact; }
+}
+</style>
+
+</body>
+</html>
